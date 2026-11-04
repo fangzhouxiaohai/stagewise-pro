@@ -21,6 +21,8 @@
 - 默认 **简体中文**，可在设置 → 智能体 → 常规中切换 English；页面文案、原生应用菜单、
   网页右键菜单均跟随切换，无需重启。
 - 文字大小支持 **S / M / L / XL / XXL** 五档，整体界面随根字号缩放。
+- 聊天输入框粘贴链接时保留 URL 文本，不再变成网页标题；左键点击链接弹出
+  “打开链接 / 编辑文本 / 编辑链接”操作条。
 - 左侧栏底部新增明暗主题快捷按钮：
   - 切换到暗色：新主题从左下角按钮位置以圆形方式向右上角扩散；
   - 切换到浅色：旧暗色主题从右上角向左下角回缩，露出浅色主题；
@@ -84,7 +86,7 @@ pnpm test
 ```bash
 cd apps/browser
 $env:RELEASE_CHANNEL="release"
-$env:APP_VERSION_OVERRIDE="1.31.35"
+$env:APP_VERSION_OVERRIDE="1.31.39"
 $env:BUILD_MODE="production"
 pnpm make --arch=x64
 ```

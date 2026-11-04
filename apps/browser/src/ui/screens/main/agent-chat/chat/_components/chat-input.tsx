@@ -1,7 +1,9 @@
 import { useEditor, EditorContent, type Content } from '@tiptap/react';
 import { Fragment, type Node as ProseMirrorNode } from '@tiptap/pm/model';
+import { TextSelection } from '@tiptap/pm/state';
 import type { EditorView } from '@tiptap/pm/view';
 import StarterKit from '@tiptap/starter-kit';
+import Link from '@tiptap/extension-link';
 import Placeholder from '@tiptap/extension-placeholder';
 import { ModelSelect } from './model-select';
 import { ToolApprovalSelect } from './tool-approval-select';
@@ -11,6 +13,9 @@ import { cn } from '@ui/utils';
 import { HotkeyActions } from '@shared/hotkeys';
 import {
   ArrowUpIcon,
+  GlobeIcon,
+  Link2Icon,
+  PencilIcon,
   SquareIcon,
   SquareDashedMousePointerIcon,
 } from 'lucide-react';
@@ -22,6 +27,7 @@ import {
   useEffect,
   useLayoutEffect,
   useRef,
+  type ClipboardEvent,
 } from 'react';
 import {
   Tooltip,
@@ -52,7 +58,7 @@ import {
 } from './rich-text/slash';
 import type { SkillDefinitionUI } from '@shared/skills';
 import { useState, memo } from 'react';
-import { useKartonState } from '@ui/hooks/use-karton';
+import { useKartonProcedure, useKartonState } from '@ui/hooks/use-karton';
 import { translateUiString } from '@ui/i18n/dictionary';
 import { useIsContainerScrollable } from '@ui/hooks/use-is-container-scrollable';
 import {
@@ -366,6 +372,45 @@ export const ChatInput = memo(function ChatInput({
       uiLanguage === 'zh-CN' ? translateUiString(normalized) : basePlaceholder;
   }, [placeholder, hasQueuedMessages, uiLanguage]);
   const staticPlaceholderRef = useRef(() => shownPlaceholder.current);
+  const openExternalUrl = useKartonProcedure((p) => p.openExternalUrl);
+
+  const [linkMenu, setLinkMenu] = useState<{
+    href: string;
+    x: number;
+    y: number;
+    from: number;
+    to: number;
+  } | null>(null);
+  const [editingLink, setEditingLink] = useState(false);
+  const [draftHref, setDraftHref] = useState('');
+  const linkMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!linkMenu) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null;
+      if (target && linkMenuRef.current?.contains(target)) return;
+      if (target instanceof Element && target.closest('a.chat-link, a[href]')) {
+        return;
+      }
+      setLinkMenu(null);
+      setEditingLink(false);
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLinkMenu(null);
+        setEditingLink(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown, true);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown, true);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [linkMenu]);
 
   const [textContent, setTextContent] = useState<string>('');
 
@@ -415,6 +460,14 @@ export const ChatInput = memo(function ChatInput({
           },
         },
       }),
+      Link.configure({
+        openOnClick: false,
+        autolink: true,
+        linkOnPaste: false,
+        HTMLAttributes: {
+          class: 'chat-link',
+        },
+      }),
       Placeholder.configure({
         placeholder: staticPlaceholderRef.current,
       }),
@@ -433,6 +486,7 @@ export const ChatInput = memo(function ChatInput({
           'prose prose-sm max-w-none',
           // Style paragraphs to not have extra margins
           '[&_p]:m-0 [&_p]:leading-relaxed',
+          '[&_a]:cursor-pointer [&_a]:text-primary-foreground [&_a]:underline [&_a]:underline-offset-2',
         ),
       },
       handleKeyDown: (view, event) => {
@@ -523,7 +577,60 @@ export const ChatInput = memo(function ChatInput({
         }
         return false;
       },
+      handleClick: (_view, pos, event) => {
+        const target = event.target as HTMLElement | null;
+        const anchor = target?.closest('a');
+        const href = anchor?.getAttribute('href');
+        if (!anchor || !href) return false;
+
+        event.preventDefault();
+        let from = pos;
+        let to = pos;
+        try {
+          editorRef.current
+            ?.chain()
+            .setTextSelection(pos)
+            .extendMarkRange('link')
+            .run();
+          const selection = editorRef.current?.state.selection;
+          if (selection) {
+            from = selection.from;
+            to = selection.to;
+          }
+        } catch {
+          // Ignore invalid positions; the menu can still open.
+        }
+
+        const rect = anchor.getBoundingClientRect();
+        setLinkMenu({
+          href,
+          x: Math.min(rect.left, window.innerWidth - 360),
+          y: Math.min(rect.bottom + 6, window.innerHeight - 60),
+          from,
+          to,
+        });
+        return true;
+      },
       handlePaste: (view, event) => {
+        const text = event.clipboardData?.getData('text/plain') || '';
+        const html = event.clipboardData?.getData('text/html') || '';
+        const trimmedText = text.trim();
+
+        // 浏览器复制链接时，剪贴板 HTML 往往带网页标题。这里强制保留 URL
+        // 本身，避免粘贴后变成“网页标题”而不是可点击链接。
+        if (/^https?:\/\/\S+$/i.test(trimmedText)) {
+          event.preventDefault();
+          const linkMark = view.state.schema.marks.link?.create({
+            href: trimmedText,
+          });
+          const node = view.state.schema.text(
+            trimmedText,
+            linkMark ? [linkMark] : [],
+          );
+          view.dispatch(view.state.tr.replaceSelectionWith(node));
+          return true;
+        }
+
         const items = event.clipboardData?.items;
         if (!items || !onPasteFiles) return false;
 
@@ -548,8 +655,6 @@ export const ChatInput = memo(function ChatInput({
         }
 
         // Convert long text pastes into .textclip file attachments
-        const text = event.clipboardData?.getData('text/plain') || '';
-        const html = event.clipboardData?.getData('text/html') || '';
         if (
           text.length >= TEXT_CLIP_THRESHOLD &&
           !html.includes('data-attachment') &&
@@ -825,6 +930,87 @@ export const ChatInput = memo(function ChatInput({
     });
   }, []);
 
+  const closeLinkMenu = useCallback(() => {
+    setLinkMenu(null);
+    setEditingLink(false);
+  }, []);
+
+  const normalizeHref = useCallback((value: string) => {
+    const trimmed = value.trim();
+    if (!trimmed) return '';
+    if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) return trimmed;
+    return `https://${trimmed}`;
+  }, []);
+
+  const handleOpenLink = useCallback(() => {
+    if (!linkMenu) return;
+    void openExternalUrl(normalizeHref(linkMenu.href));
+    closeLinkMenu();
+  }, [closeLinkMenu, linkMenu, normalizeHref, openExternalUrl]);
+
+  const handleEditLinkText = useCallback(() => {
+    const editor = editorRef.current;
+    if (!editor || !linkMenu) {
+      closeLinkMenu();
+      return;
+    }
+
+    const linkType = editor.state.schema.marks.link;
+    try {
+      const tr = editor.state.tr;
+      if (linkType) tr.removeMark(linkMenu.from, linkMenu.to, linkType);
+      tr.setSelection(TextSelection.create(tr.doc, linkMenu.from, linkMenu.to));
+      editor.view.dispatch(tr);
+      editor.commands.focus();
+    } catch {
+      // Ignore stale ranges; the user can still edit the text normally.
+    }
+    closeLinkMenu();
+  }, [closeLinkMenu, linkMenu]);
+
+  const handleSaveLink = useCallback(() => {
+    const href = normalizeHref(draftHref);
+    const editor = editorRef.current;
+    if (!href || !editor || !linkMenu) return;
+
+    const linkType = editor.state.schema.marks.link;
+    if (!linkType) {
+      closeLinkMenu();
+      return;
+    }
+    try {
+      const tr = editor.state.tr;
+      tr.removeMark(linkMenu.from, linkMenu.to, linkType);
+      tr.addMark(linkMenu.from, linkMenu.to, linkType.create({ href }));
+      editor.view.dispatch(tr);
+      editor.commands.focus();
+    } catch {
+      // Ignore stale ranges; keep the menu open so the user can retry.
+      return;
+    }
+    closeLinkMenu();
+  }, [closeLinkMenu, draftHref, linkMenu, normalizeHref]);
+
+  const handleUrlPasteCapture = useCallback(
+    (event: ClipboardEvent<HTMLDivElement>) => {
+      const text = event.clipboardData.getData('text/plain').trim();
+      if (!/^https?:\/\/\S+$/i.test(text)) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      editorRef.current
+        ?.chain()
+        .focus()
+        .insertContent({
+          type: 'text',
+          text,
+          marks: [{ type: 'link', attrs: { href: text } }],
+        })
+        .run();
+    },
+    [],
+  );
+
   return (
     <div className={cn('flex flex-1 flex-col items-stretch gap-1', className)}>
       {/* Rich text input area */}
@@ -834,6 +1020,7 @@ export const ChatInput = memo(function ChatInput({
           // Only add padding when editable (not in view mode)
           !disabled && 'pr-1',
         )}
+        onPasteCapture={handleUrlPasteCapture}
       >
         <EditorContent
           ref={inputScrollContainerRef}
@@ -939,6 +1126,73 @@ export const ChatInput = memo(function ChatInput({
             )}
           </div>
         )}
+
+      {linkMenu && (
+        <div
+          ref={linkMenuRef}
+          className="fixed z-[80] flex items-center gap-1 rounded-lg border border-border bg-surface-2 p-1 shadow-elevation-2"
+          style={{ left: linkMenu.x, top: linkMenu.y }}
+        >
+          {editingLink ? (
+            <>
+              <input
+                autoFocus
+                value={draftHref}
+                onChange={(event) => setDraftHref(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault();
+                    handleSaveLink();
+                  } else if (event.key === 'Escape') {
+                    event.preventDefault();
+                    closeLinkMenu();
+                  }
+                }}
+                className="h-6 w-64 rounded border border-border bg-surface-1 px-2 text-foreground text-xs outline-none"
+                aria-label="Edit link URL"
+              />
+              <Button size="xs" onClick={handleSaveLink}>
+                {uiLanguage === 'en' ? 'Save' : '保存'}
+              </Button>
+              <Button size="xs" variant="ghost" onClick={closeLinkMenu}>
+                {uiLanguage === 'en' ? 'Cancel' : '取消'}
+              </Button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className="flex h-6 items-center gap-1 rounded px-2 text-foreground text-xs hover:bg-surface-1"
+                onClick={handleOpenLink}
+              >
+                <GlobeIcon className="size-3.5" />
+                <span>{uiLanguage === 'en' ? 'Open link' : '打开链接'}</span>
+              </button>
+              <span className="h-4 w-px bg-border" />
+              <button
+                type="button"
+                className="flex h-6 items-center gap-1 rounded px-2 text-foreground text-xs hover:bg-surface-1"
+                onClick={handleEditLinkText}
+              >
+                <PencilIcon className="size-3.5" />
+                <span>{uiLanguage === 'en' ? 'Edit text' : '编辑文本'}</span>
+              </button>
+              <span className="h-4 w-px bg-border" />
+              <button
+                type="button"
+                className="flex h-6 items-center gap-1 rounded px-2 text-foreground text-xs hover:bg-surface-1"
+                onClick={() => {
+                  setDraftHref(linkMenu.href);
+                  setEditingLink(true);
+                }}
+              >
+                <Link2Icon className="size-3.5" />
+                <span>{uiLanguage === 'en' ? 'Edit link' : '编辑链接'}</span>
+              </button>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 });
