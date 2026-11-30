@@ -112,7 +112,7 @@
     "@storybook/react": "^10.3.6",
     "@storybook/react-dom-shim": "^10.3.6",
     "@storybook/react-vite": "^10.3.6",
-    "@tailwindcss/postcss": "^4.3.0",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/vite": "^4.3.0",
     "@tanstack/react-router": "^1.169.2",
     "@tanstack/react-router-devtools": "^1.166.13",
