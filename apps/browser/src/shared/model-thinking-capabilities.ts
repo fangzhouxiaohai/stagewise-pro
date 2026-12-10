@@ -45,6 +45,13 @@ export type ThinkingCapableModel = {
   thinkingEnabled?: boolean;
   thinkingEfforts?: string[];
   defaultThinkingEffort?: string;
+  /**
+   * Protocol-level provider for models that ship their own effort list
+   * (custom models, discovered ACP models). Defaults to `stagewise` so
+   * models resolved without an explicit protocol keep their historical
+   * behaviour.
+   */
+  thinkingProvider?: ThinkingProvider;
 };
 
 const STAGEWISE_OPTIONS = createOptions('stagewise', [
@@ -156,6 +163,28 @@ function createOptions(
   }));
 }
 
+/** Human-readable label for a reasoning-effort value. */
+export function getThinkingOptionLabel(value: string): string {
+  switch (value) {
+    case 'none':
+      return 'Off';
+    case 'minimal':
+      return 'Minimal';
+    case 'low':
+      return 'Low';
+    case 'medium':
+      return 'Medium';
+    case 'high':
+      return 'High';
+    case 'xhigh':
+      return 'Extra high';
+    case 'max':
+      return 'Max';
+    default:
+      return value.charAt(0).toUpperCase() + value.slice(1);
+  }
+}
+
 export function getThinkingProviderForRoute({
   providerMode = 'stagewise',
   modelProvider,
@@ -208,13 +237,20 @@ export function getSupportedThinkingOptions(
   route?: ThinkingRoute,
 ): ThinkingOption[] {
   if (typeof modelOrId !== 'string' && modelOrId.thinkingEfforts?.length) {
+    // Explicit effort lists come from the model definition itself (custom
+    // models and discovered ACP models). The label vocabulary is shared, but
+    // the protocol must follow the transport that actually serves the model,
+    // otherwise the generated provider-options patch targets the wrong key.
+    const provider =
+      modelOrId.thinkingProvider ??
+      getThinkingProviderForRoute({
+        modelProvider: modelOrId.officialProvider,
+        ...route,
+      });
     return modelOrId.thinkingEfforts.map((value) => ({
-      provider: 'stagewise',
+      provider,
       value,
-      label:
-        value === 'xhigh'
-          ? 'Extra high'
-          : value.charAt(0).toUpperCase() + value.slice(1),
+      label: getThinkingOptionLabel(value),
       enabled: value !== 'none',
     }));
   }

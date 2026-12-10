@@ -64,6 +64,7 @@ import type {
   ProviderInstanceTypeId,
   UserPreferences,
 } from '@shared/karton-contracts/ui/shared-types';
+import { getThinkingProviderForRoute } from '@shared/model-thinking-capabilities';
 import {
   DEFAULT_INSTANCE_ID,
   getInstanceThinkingDefaultOptions,
@@ -126,6 +127,7 @@ interface SelectableEntry extends ModelSelectorEntry {
 function getThinkingModel(
   entry: ModelSelectorEntry,
   officialProvider?: ThinkingPanelModel['officialProvider'],
+  thinkingProvider?: ThinkingPanelModel['thinkingProvider'],
 ): ThinkingPanelModel | undefined {
   const catalogModel = getAvailableModel(entry.targetModelId);
   if (!entry.thinkingEnabled) return catalogModel;
@@ -138,6 +140,9 @@ function getThinkingModel(
     thinkingEnabled: true,
     thinkingEfforts: entry.thinkingEfforts,
     defaultThinkingEffort: entry.defaultThinkingEffort,
+    // Custom and discovered models declare their own effort list; the
+    // instance's transport decides where the reasoning payload goes.
+    thinkingProvider,
   };
 }
 
@@ -354,9 +359,15 @@ export const ModelSelect = memo(function ModelSelect({
     return entries.map((entry) => {
       let thinkingLabel: string | undefined;
       const instance = instanceMap.get(entry.instanceId);
+      const instanceOptions = instance
+        ? getInstanceThinkingDefaultOptions(instance)
+        : undefined;
       const model = getThinkingModel(
         entry,
         instance ? getVendorForInstance(instance) : undefined,
+        instanceOptions
+          ? getThinkingProviderForRoute(instanceOptions)
+          : undefined,
       );
       if (model) {
         const alias = entry.isAlias ? getModelAlias(entry.modelId) : undefined;
@@ -366,7 +377,7 @@ export const ModelSelect = memo(function ModelSelect({
         const display = getModelThinkingDisplayState(
           model,
           override,
-          instance ? getInstanceThinkingDefaultOptions(instance) : undefined,
+          instanceOptions,
         );
         thinkingLabel =
           display?.label ??
@@ -642,9 +653,13 @@ export const ModelSelect = memo(function ModelSelect({
   const hoveredThinking = useMemo(() => {
     if (!hoveredEntry) return null;
     const instance = instanceMap.get(hoveredEntry.instanceId);
+    const defaultOptions = instance
+      ? getInstanceThinkingDefaultOptions(instance)
+      : undefined;
     const model = getThinkingModel(
       hoveredEntry,
       instance ? getVendorForInstance(instance) : undefined,
+      defaultOptions ? getThinkingProviderForRoute(defaultOptions) : undefined,
     );
 
     return {
@@ -654,9 +669,7 @@ export const ModelSelect = memo(function ModelSelect({
         : modelThinkingOverrides[hoveredEntry.instanceId]?.[
             hoveredEntry.targetModelId
           ],
-      defaultOptions: instance
-        ? getInstanceThinkingDefaultOptions(instance)
-        : undefined,
+      defaultOptions,
     };
   }, [hoveredEntry, instanceMap, modelThinkingOverrides]);
 

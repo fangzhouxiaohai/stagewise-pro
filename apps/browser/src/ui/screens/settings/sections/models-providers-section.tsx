@@ -50,6 +50,7 @@ import {
   type ThinkingPanelModel,
 } from '@ui/utils/model-thinking';
 import { ModelThinkingPanel } from '@ui/components/model-thinking-panel';
+import { getThinkingProviderForRoute } from '@shared/model-thinking-capabilities';
 import {
   CODING_PLANS,
   validateCodingPlanBaseUrl,
@@ -83,6 +84,7 @@ import { useIsTruncated } from '@ui/hooks/use-is-truncated';
 import { Input } from '@stagewise/stage-ui/components/input';
 import { Button, buttonVariants } from '@stagewise/stage-ui/components/button';
 import { Switch } from '@stagewise/stage-ui/components/switch';
+import { Checkbox } from '@stagewise/stage-ui/components/checkbox';
 import {
   Tabs,
   TabsList,
@@ -128,6 +130,46 @@ const consoleUrl =
 enablePatches();
 
 const EMPTY_CUSTOM_MODELS: UserPreferences['customModels'] = [];
+
+/**
+ * Reasoning modes offered for custom models. The list is deliberately the
+ * union of the provider-native vocabulary so a single checkbox row can
+ * describe OpenAI, Anthropic, Google and OpenAI-compatible models alike.
+ * `none` is the "thinking off" mode, the rest are effort levels.
+ */
+const THINKING_MODE_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
+  { value: 'none', label: 'Off' },
+  { value: 'low', label: 'Low' },
+  { value: 'medium', label: 'Medium' },
+  { value: 'high', label: 'High' },
+  { value: 'xhigh', label: 'Extra high' },
+  { value: 'max', label: 'Max' },
+];
+
+const THINKING_MODE_VALUES = THINKING_MODE_OPTIONS.map((option) => option.value);
+
+/**
+ * Modes checked for a model that has never been configured: the six modes
+ * above are all selected, so the model picker can offer every effort level.
+ * Users uncheck whatever their endpoint does not accept.
+ */
+const DEFAULT_THINKING_MODES = THINKING_MODE_VALUES;
+
+/** Effort used when the user has not picked one explicitly. */
+const DEFAULT_THINKING_EFFORT = 'medium';
+
+/**
+ * Resolve the stored reasoning modes of a custom model.
+ *
+ * Legacy models only stored `thinkingEnabled`; models with thinking on
+ * inherit the full mode set, models with thinking off inherit only "off".
+ */
+function resolveCustomModelThinkingModes(model?: CustomModel): string[] {
+  if (model?.thinkingEfforts?.length) return [...model.thinkingEfforts];
+  if (!model) return [...DEFAULT_THINKING_MODES];
+  if (model.thinkingEnabled === false) return ['none'];
+  return [...THINKING_MODE_VALUES];
+}
 
 type ModelVisibility = 'all' | 'enabled';
 
@@ -1346,9 +1388,21 @@ function CustomModelDialog({
   const [providerInstanceId, setProviderInstanceId] = useState(
     initialProviderInstanceId,
   );
-  const [thinkingEnabled, setThinkingEnabled] = useState(
-    model?.thinkingEnabled ?? false,
+  // Checked reasoning modes. `thinkingEnabled` stays derived so the
+  // persisted model flag cannot drift away from the visible checkboxes.
+  const [thinkingModes, setThinkingModes] = useState<string[]>(() =>
+    resolveCustomModelThinkingModes(model),
   );
+  const thinkingEnabled = thinkingModes.some((mode) => mode !== 'none');
+  const toggleThinkingMode = (value: string, checked: boolean) => {
+    setThinkingModes((current) => {
+      const selected = new Set(current);
+      if (checked) selected.add(value);
+      else selected.delete(value);
+      // Keep the canonical order so the persisted array is stable.
+      return THINKING_MODE_VALUES.filter((option) => selected.has(option));
+    });
+  };
   const defaultCaps: ModelCapabilities = {
     inputModalities: {
       text: true,
@@ -1391,7 +1445,7 @@ function CustomModelDialog({
     setDescription(model?.description ?? '');
     setContextWindowSize(model?.contextWindowSize ?? 128000);
     setProviderInstanceId(initialProviderInstanceId);
-    setThinkingEnabled(model?.thinkingEnabled ?? false);
+    setThinkingModes(resolveCustomModelThinkingModes(model));
     setCapabilities(model?.capabilities ?? defaultCaps);
     setProviderOptionsJson(
       model?.providerOptions && Object.keys(model.providerOptions).length > 0
@@ -1437,7 +1491,8 @@ function CustomModelDialog({
     description !== (model?.description ?? '') ||
     contextWindowSize !== (model?.contextWindowSize ?? 128000) ||
     providerInstanceId !== initialProviderInstanceId ||
-    thinkingEnabled !== (model?.thinkingEnabled ?? false) ||
+    thinkingModes.join(',') !==
+      resolveCustomModelThinkingModes(model).join(',') ||
     providerOptionsJson !==
       (model?.providerOptions && Object.keys(model.providerOptions).length > 0
         ? JSON.stringify(model.providerOptions, null, 2)
@@ -1511,6 +1566,12 @@ function CustomModelDialog({
         contextWindowSize,
         providerInstanceId,
         thinkingEnabled,
+        ...(thinkingEnabled && {
+          thinkingEfforts: thinkingModes,
+          defaultThinkingEffort: thinkingModes.includes(DEFAULT_THINKING_EFFORT)
+            ? DEFAULT_THINKING_EFFORT
+            : thinkingModes.find((mode) => mode !== 'none'),
+        }),
         capabilities,
         providerOptions,
         headers,
@@ -1622,17 +1683,31 @@ function CustomModelDialog({
                 Capabilities
               </p>
 
-              <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-                {/* biome-ignore lint/a11y/noLabelWithoutControl: base-ui Switch renders a button, label click delegates correctly */}
-                <label className="flex cursor-pointer items-center gap-1.5 text-muted-foreground text-xs">
-                  <Switch
-                    checked={thinkingEnabled}
-                    onCheckedChange={setThinkingEnabled}
-                    size="xs"
-                  />
-                  Thinking
-                </label>
+              {/* Reasoning modes are a checkbox set: a model may support
+                  several efforts, and the model picker only offers these. */}
+              <div className="space-y-1.5">
+                <p className="text-muted-foreground text-xs">Thinking modes</p>
+                <div className="flex flex-wrap gap-x-4 gap-y-1.5">
+                  {THINKING_MODE_OPTIONS.map((option) => (
+                    // biome-ignore lint/a11y/noLabelWithoutControl: base-ui Checkbox renders a button, label click delegates correctly
+                    <label
+                      key={option.value}
+                      className="flex cursor-pointer items-center gap-1.5 text-muted-foreground text-xs"
+                    >
+                      <Checkbox
+                        checked={thinkingModes.includes(option.value)}
+                        onCheckedChange={(checked) =>
+                          toggleThinkingMode(option.value, checked === true)
+                        }
+                        size="2xs"
+                      />
+                      {option.label}
+                    </label>
+                  ))}
+                </div>
+              </div>
 
+              <div className="flex flex-wrap gap-x-4 gap-y-1.5">
                 {/* biome-ignore lint/a11y/noLabelWithoutControl: base-ui Switch renders a button, label click delegates correctly */}
                 <label className="flex cursor-pointer items-center gap-1.5 text-muted-foreground text-xs">
                   <Switch
@@ -1861,15 +1936,20 @@ function computeEntryThinkingDisplay(
     );
   }
   if (entry.thinkingEnabled) {
+    const instanceOptions = getInstanceThinkingDefaultOptions(instance);
     return getModelThinkingDisplayState(
       {
         modelId: entry.targetModelId,
         modelDisplayName: entry.displayName,
         providerOptions: {},
         officialProvider:
-          getInstanceThinkingDefaultOptions(instance).modelProvider ??
-          getVendorForInstance(instance),
+          instanceOptions.modelProvider ?? getVendorForInstance(instance),
         thinkingEnabled: true,
+        thinkingEfforts: entry.thinkingEfforts,
+        defaultThinkingEffort: entry.defaultThinkingEffort,
+        // Custom/discovered models declare their own effort list; the
+        // protocol of the serving instance decides how it is sent.
+        thinkingProvider: getThinkingProviderForRoute(instanceOptions),
       },
       override,
       thinkingDefaultOptions,
@@ -2549,14 +2629,17 @@ function ModelsSection({
             e.modelId === thinkingPanelModelId,
         );
         if (entry?.thinkingEnabled) {
+          const instanceOptions = getInstanceThinkingDefaultOptions(instance);
           return {
             modelId: entry.targetModelId,
             modelDisplayName: entry.displayName,
             providerOptions: {},
             officialProvider:
-              getInstanceThinkingDefaultOptions(instance).modelProvider ??
-              getVendorForInstance(instance),
+              instanceOptions.modelProvider ?? getVendorForInstance(instance),
             thinkingEnabled: true,
+            thinkingEfforts: entry.thinkingEfforts,
+            defaultThinkingEffort: entry.defaultThinkingEffort,
+            thinkingProvider: getThinkingProviderForRoute(instanceOptions),
           };
         }
       }
@@ -2816,14 +2899,17 @@ function ModelsSection({
         (e) => e.instanceId === instanceId && e.modelId === modelId,
       );
       if (!entry?.thinkingEnabled) return undefined;
+      const instanceOptions = getInstanceThinkingDefaultOptions(instance);
       return {
         modelId: entry.targetModelId,
         modelDisplayName: entry.displayName,
         providerOptions: {},
         officialProvider:
-          getInstanceThinkingDefaultOptions(instance).modelProvider ??
-          getVendorForInstance(instance),
+          instanceOptions.modelProvider ?? getVendorForInstance(instance),
         thinkingEnabled: true,
+        thinkingEfforts: entry.thinkingEfforts,
+        defaultThinkingEffort: entry.defaultThinkingEffort,
+        thinkingProvider: getThinkingProviderForRoute(instanceOptions),
       };
     },
     [providerInstances, preferences],

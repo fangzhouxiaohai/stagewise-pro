@@ -24,6 +24,8 @@ export type ThinkingPanelModel = {
   thinkingEnabled?: boolean;
   thinkingEfforts?: string[];
   defaultThinkingEffort?: string;
+  /** Transport that carries the reasoning payload for this model. */
+  thinkingProvider?: ThinkingOption['provider'];
 };
 
 export type ModelThinkingDisplayState = {

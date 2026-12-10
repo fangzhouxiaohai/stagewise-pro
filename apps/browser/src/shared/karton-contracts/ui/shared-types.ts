@@ -164,6 +164,14 @@ export const customModelSchema = z
      */
     providerInstanceId: z.string().optional(),
     thinkingEnabled: z.boolean().default(false),
+    /**
+     * Reasoning efforts this custom model exposes. Values follow the
+     * provider-native vocabulary (`none`, `low`, `medium`, `high`, `xhigh`,
+     * `max`, ...). Empty/undefined keeps provider heuristics in charge.
+     */
+    thinkingEfforts: z.array(z.string()).optional(),
+    /** Effort selected when the user has not overridden it. */
+    defaultThinkingEffort: z.string().optional(),
     capabilities: modelCapabilitiesSchema.default({
       inputModalities: {
         text: true,

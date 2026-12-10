@@ -923,7 +923,7 @@ export class ModelProviderService {
 
     // ── Provider options wrapping ───────────────────────────────────────────
     const providerKey = apiSpec?.startsWith('openai-') ? 'openai' : apiSpec;
-    const providerOptions =
+    const baseProviderOptions =
       Object.keys(customModel.providerOptions).length > 0
         ? ({ [providerKey as string]: customModel.providerOptions } as Record<
             string,
@@ -946,10 +946,37 @@ export class ModelProviderService {
       },
     );
 
+    // ── Thinking override ───────────────────────────────────────────────────
+    // Custom models declare their own reasoning modes, so the model settings
+    // carry the declared list; the user's pick is stored per instance just
+    // like for catalog models.
+    const customModelThinkingModel: ThinkingCapableModel = {
+      modelId: customModel.modelId,
+      providerOptions: baseProviderOptions,
+      officialProvider: semanticProvider,
+      thinkingEnabled: customModel.thinkingEnabled,
+      thinkingEfforts: customModel.thinkingEfforts,
+      defaultThinkingEffort: customModel.defaultThinkingEffort,
+    };
+    const customModelThinkingOverride =
+      this.preferencesService.get().agent.modelThinkingOverrides[
+        instance?.id ?? providerInstanceId
+      ]?.[customModel.modelId];
+
+    const resolvedProviderOptions = resolveThinkingProviderOptions({
+      baseProviderOptions,
+      modelSettings: customModelThinkingModel,
+      override: customModelThinkingOverride,
+      providerMode: 'custom',
+      semanticProvider,
+      customEndpointApiSpec: apiSpec as ApiSpec,
+      requestMetadata: otherPostHogProperties,
+    });
+
     return {
       model: this.telemetryService.withTracing(model, posthogConfig),
       headers,
-      providerOptions: providerOptions as Parameters<
+      providerOptions: resolvedProviderOptions as Parameters<
         typeof streamText
       >[0]['providerOptions'],
       contextWindowSize: customModel.contextWindowSize,
@@ -1063,6 +1090,9 @@ export class ModelProviderService {
       providerOptions: {},
       officialProvider: vendor,
       thinkingEnabled: discovered.thinkingEnabled,
+      thinkingEfforts: discovered.thinkingEfforts,
+      defaultThinkingEffort: discovered.defaultThinkingEffort,
+      thinkingProvider,
     };
 
     const resolvedProviderOptions = resolveThinkingProviderOptions({

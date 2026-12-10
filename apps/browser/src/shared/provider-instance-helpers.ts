@@ -704,6 +704,8 @@ function makeCustomEntry(
     description: string;
     contextWindowSize: number;
     thinkingEnabled: boolean;
+    thinkingEfforts?: string[];
+    defaultThinkingEffort?: string;
   },
 ): ModelSelectorEntry {
   return {
@@ -716,6 +718,8 @@ function makeCustomEntry(
     contextLabel: `${Math.round(model.contextWindowSize / 1000)}k context`,
     contextWindowRaw: model.contextWindowSize,
     thinkingEnabled: !!model.thinkingEnabled,
+    thinkingEfforts: model.thinkingEfforts,
+    defaultThinkingEffort: model.defaultThinkingEffort,
     isAlias: false,
     targetModelId: model.modelId,
   };

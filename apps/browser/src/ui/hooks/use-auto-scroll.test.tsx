@@ -18,6 +18,14 @@ describe('useAutoScroll', () => {
 
   const flushScroll = () => act(() => vi.runAllTimers());
 
+  // jsdom does not implement PointerEvent; a plain Event carrying `button`
+  // is enough for the handler under test.
+  const pointerEvent = (type: string, button = 0) => {
+    const event = new Event(type, { bubbles: true });
+    Object.defineProperty(event, 'button', { value: button });
+    return event;
+  };
+
   const createViewport = (height = 1_000) => {
     const viewport = document.createElement('div');
     let scrollHeight = height;
@@ -91,9 +99,10 @@ describe('useAutoScroll', () => {
     expect(result.current.followOutput).toBe('auto');
   });
 
-  it('follows content growth but pauses when scrolling upward', () => {
+  it('keeps following through scrollTop decreases without user input', () => {
     const { result } = renderHook(() => useAutoScroll({ mode: 'virtuoso' }));
-    const { viewport, setHeight } = createViewport();
+    const { viewport, setHeight, setClientHeight } = createViewport();
+    setClientHeight(500);
 
     act(() => result.current.scrollerRef(viewport));
     flushScroll();
@@ -104,11 +113,33 @@ describe('useAutoScroll', () => {
     act(() => viewport.dispatchEvent(new Event('scroll')));
     expect(result.current.followOutput).toBe('auto');
 
+    // Re-measurement lowers scrollTop while the user never scrolled. This
+    // must not silently unpin the list mid-stream.
     viewport.scrollTop = 400;
     act(() => viewport.dispatchEvent(new Event('scroll')));
+    expect(result.current.isAutoScrollEnabled()).toBe(true);
+    expect(result.current.followOutput).toBe('auto');
+  });
+
+  it('pauses when the user drags the scrollbar upward', () => {
+    const { result } = renderHook(() => useAutoScroll({ mode: 'virtuoso' }));
+    const { viewport, setHeight, setClientHeight } = createViewport();
+
+    act(() => result.current.scrollerRef(viewport));
+    flushScroll();
+    setHeight(1_500);
+    setClientHeight(500);
+    viewport.scrollTop = 1_000;
+    act(() => result.current.atBottomStateChange(true));
+
+    act(() => viewport.dispatchEvent(pointerEvent('pointerdown')));
+    viewport.scrollTop = 200;
+    act(() => viewport.dispatchEvent(new Event('scroll')));
+    act(() => window.dispatchEvent(pointerEvent('pointerup')));
+
     expect(result.current.isAutoScrollEnabled()).toBe(false);
 
-    viewport.scrollTop = 1_500;
+    viewport.scrollTop = 1_000;
     act(() => viewport.dispatchEvent(new Event('scroll')));
     act(() => viewport.dispatchEvent(new Event('scrollend')));
     expect(result.current.isAutoScrollEnabled()).toBe(true);
@@ -162,6 +193,8 @@ describe('useAutoScroll', () => {
     act(() => result.current.atBottomStateChange(false));
     flushScroll();
 
+    // Losing the bottom while still following is a measurement artefact and
+    // must re-pin rather than stop the follow.
     expect(viewport.scrollTop).toBe(2_000);
     expect(result.current.followOutput).toBe('auto');
 

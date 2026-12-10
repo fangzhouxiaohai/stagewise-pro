@@ -287,7 +287,18 @@ export const ChatHistory = ({ flushTop = false }: { flushTop?: boolean }) => {
     followOutput,
     isAtBottom,
     atBottomStateChange,
+    scrollToBottom,
   } = useAutoScroll({ mode: 'virtuoso', scrollEndThreshold: 100 });
+
+  // While the agent streams, the last message grows in place. Virtuoso only
+  // auto-scrolls on data *changes* that it recognises as a bottom-bound
+  // update, so an in-place height growth can leave the viewport behind and
+  // break `followOutput` for the rest of the turn. Re-pin explicitly on every
+  // measured total-height change while following — this is what keeps the
+  // newest tokens visible for long responses.
+  const handleTotalListHeightChanged = useCallback(() => {
+    if (isAutoScrollEnabled()) scrollToBottom();
+  }, [isAutoScrollEnabled, scrollToBottom]);
 
   // Track scroll offset to drive the top fade overlay. We only need an
   // approximate value (used to fade between 0 and 16px) so no throttling.
@@ -681,6 +692,14 @@ export const ChatHistory = ({ flushTop = false }: { flushTop?: boolean }) => {
   // This prevents recalculating heights for stable messages during streaming
   const heightCacheRef = useRef<Map<string, number>>(new Map());
 
+  // List *shape* signature: message identity plus part count. Height
+  // estimates only seed Virtuoso for items it has not measured yet, so they
+  // must not be rebuilt for every streamed token.
+  const messageShapeKey = useMemo(
+    () => filteredMessages.map((m) => `${m.id}:${m.parts.length}`).join('|'),
+    [filteredMessages],
+  );
+
   // Calculate estimated heights for Virtuoso (with caching for performance)
   const estimatedHeights = useMemo(() => {
     if (filteredMessages.length === 0 || containerWidth === 0) return [];
@@ -735,7 +754,13 @@ export const ChatHistory = ({ flushTop = false }: { flushTop?: boolean }) => {
 
       return height;
     });
-  }, [filteredMessages, containerWidth, containerHeight, error]);
+    // Intentionally keyed on the list *shape*, not on message contents:
+    // estimates only seed Virtuoso for unmeasured items, and measured items
+    // override them. Recomputing (and thus handing Virtuoso a brand-new
+    // array) on every streamed token resets its measurement bookkeeping and
+    // makes bottom-following drift. The last message grows during streaming
+    // and is measured from real DOM anyway.
+  }, [messageShapeKey, containerWidth, containerHeight, error]);
 
   // Calculate average estimated height for defaultItemHeight
 
@@ -1337,6 +1362,7 @@ export const ChatHistory = ({ flushTop = false }: { flushTop?: boolean }) => {
             itemContent={itemContent}
             atBottomThreshold={100}
             atBottomStateChange={atBottomStateChange}
+            totalListHeightChanged={handleTotalListHeightChanged}
             followOutput={followOutput}
             computeItemKey={(_, message) => message.id}
             totalCount={filteredMessages.length}

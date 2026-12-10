@@ -71,11 +71,19 @@ export const ZH_OVERRIDES: Readonly<Record<string, string>> = {
   'Always Ask': '始终询问',
 
   // 思考强度标签
+  Off: '关闭',
+  Minimal: '最小',
   High: '高',
   Medium: '中',
   Low: '低',
   'Extra High': '极高',
+  'Extra high': '极高',
   Max: '最高',
+
+  // 自定义模型思考模式
+  'Thinking modes': '思考模式',
+  'Reasoning effort': '思考强度',
+  'This model ID already exists.': '该模型 ID 已存在。',
 
   // 侧栏、文件树与输入框占位
   'Use / to plan and run commands. Use @ for context.':
