@@ -324,6 +324,13 @@ const config: ForgeConfig = {
       `./assets/icons/${visualAssetChannel}/icon.png`,
     ],
     prune: true,
+    // Offline packaging: point at a directory containing the pre-downloaded
+    // `electron-v<version>-<platform>-<arch>.zip`. Without it, packager
+    // fetches the Electron archive (and its SHASUMS manifest) on every run,
+    // which fails on networks without access to the Electron CDN.
+    ...(process.env.ELECTRON_ZIP_DIR
+      ? { electronZipDir: process.env.ELECTRON_ZIP_DIR }
+      : {}),
     afterCopy: [
       copyNativeDependencies,
       pruneNonPlatformPrebuilds,

@@ -49,3 +49,6 @@ storybook-static
 .stagewise/*
 !.stagewise/worktree-setup.sh
 !.stagewise/worktree-setup.ps1
+
+# Local Electron zip cache for offline packaging
+.electron-zip
