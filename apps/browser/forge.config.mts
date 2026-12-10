@@ -173,6 +173,53 @@ const VC_REQUIRED_DLLS = [
 ];
 const VC_HARD_REQUIRED = ['vcruntime140.dll', 'msvcp140.dll'];
 
+/**
+ * Extract a ZIP archive with `yauzl` instead of shelling out.
+ *
+ * The previous implementation called PowerShell's `Expand-Archive`, which is
+ * broken in some PowerShell builds (`MethodCountCouldNotFindBest` from
+ * System.IO.Compression) and fails the whole packaging step on an otherwise
+ * healthy machine.
+ */
+const extractZipArchive = async (zipPath: string, destDir: string) => {
+  const yauzl = await import('yauzl');
+  const openZip = yauzl.default?.open ?? (yauzl as unknown as typeof yauzl).open;
+
+  const zipFile = await new Promise<import('yauzl').ZipFile>((resolve, reject) => {
+    openZip(zipPath, { lazyEntries: true }, (err, instance) =>
+      err ? reject(err) : resolve(instance),
+    );
+  });
+
+  await new Promise<void>((resolve, reject) => {
+    zipFile.on('error', reject);
+    zipFile.on('end', () => resolve());
+    zipFile.on('entry', (entry: import('yauzl').Entry) => {
+      const target = path.join(destDir, entry.fileName);
+      if (entry.fileName.endsWith('/')) {
+        fs.mkdirSync(target, { recursive: true });
+        zipFile.readEntry();
+        return;
+      }
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      zipFile.openReadStream(entry, (err, readStream) => {
+        if (err || !readStream) {
+          reject(err ?? new Error(`No stream for ${entry.fileName}`));
+          return;
+        }
+        const writeStream = fs.createWriteStream(target);
+        readStream.on('error', reject);
+        writeStream.on('error', reject);
+        writeStream.on('close', () => zipFile.readEntry());
+        readStream.pipe(writeStream);
+      });
+    });
+    zipFile.readEntry();
+  });
+
+  zipFile.close();
+};
+
 const copyVcRedist = (
   buildPath: string,
   _electronVersion: string,
@@ -207,10 +254,7 @@ const copyVcRedist = (
       );
 
       fs.mkdirSync(extractDir, { recursive: true });
-      execSync(
-        `powershell -NoProfile -Command "Expand-Archive -Path '${nupkgPath}' -DestinationPath '${extractDir}' -Force"`,
-        { stdio: 'inherit' },
-      );
+      await extractZipArchive(nupkgPath, extractDir);
 
       const srcDir = path.join(extractDir, VC_NUPKG_X64_DIR);
       const missing: string[] = [];
