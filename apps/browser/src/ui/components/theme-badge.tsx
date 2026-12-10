@@ -1,6 +1,8 @@
 import { cn } from '@stagewise/stage-ui/lib/utils';
 import { getPersonalizationTheme } from '@shared/personalization-themes';
+import type { Y2kThemePreview } from '@shared/y2k-themes';
 import type { PersonalizationThemeId } from '@shared/karton-contracts/ui/shared-types';
+import type { CSSProperties } from 'react';
 
 export function baseColor(
   lightness: number,
@@ -59,6 +61,34 @@ const THEME_BADGE_PATTERN_BY_THEME: Partial<
   },
 };
 
+function Y2kBadgePreview({
+  preview,
+  name,
+}: {
+  preview: Y2kThemePreview;
+  name: string;
+}) {
+  const style = {
+    '--y2k-badge-titlebar': preview.titlebar,
+    '--y2k-badge-side': preview.side,
+    '--y2k-badge-paper': preview.paper,
+    '--y2k-badge-text': preview.text,
+    '--y2k-badge-accent': preview.accent,
+    '--y2k-badge-border': `color-mix(in oklab, ${preview.text} 22%, ${preview.paper})`,
+  } as unknown as CSSProperties;
+
+  return (
+    <span className="y2k-badge-preview" style={style}>
+      <span className="y2k-badge-titlebar" />
+      <span className="y2k-badge-sidebar" />
+      <span className="y2k-badge-paper" />
+      <span className="y2k-badge-bubble" />
+      <span className="y2k-badge-bubble-alt" />
+      <span className="y2k-badge-name">{name}</span>
+    </span>
+  );
+}
+
 export function ThemeBadge({
   themeId,
   name,
@@ -68,6 +98,28 @@ export function ThemeBadge({
   name: string;
   active: boolean;
 }) {
+  const theme = getPersonalizationTheme(themeId);
+
+  if (theme.y2k) {
+    return (
+      <span
+        className={cn(
+          'group relative flex h-16 w-32 shrink-0 items-start justify-end overflow-hidden rounded-xl p-2 ring-1 ring-muted-foreground/20 transition-opacity duration-150 ease-out',
+          active
+            ? 'opacity-100 ring-foreground/30'
+            : 'opacity-60 hover:opacity-80',
+        )}
+      >
+        <span className="absolute inset-0 rounded-lg dark:hidden">
+          <Y2kBadgePreview preview={theme.y2k.preview.light} name={name} />
+        </span>
+        <span className="absolute inset-0 hidden rounded-lg dark:block">
+          <Y2kBadgePreview preview={theme.y2k.preview.dark} name={name} />
+        </span>
+      </span>
+    );
+  }
+
   const badgePattern = THEME_BADGE_PATTERN_BY_THEME[themeId];
 
   return (

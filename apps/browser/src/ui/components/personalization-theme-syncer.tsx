@@ -41,6 +41,15 @@ function setThemeProperties(root: HTMLElement, theme: PersonalizationTheme) {
   );
   root.style.setProperty('--H', String(theme.primaryHue));
   root.dataset.personalizationTheme = theme.id;
+
+  // Y2K skins swap the whole semantic token set through CSS selectors keyed
+  // by this attribute, so they can vary colors between light and dark mode
+  // without the JS layer re-applying on every scheme change.
+  if (theme.y2k) {
+    root.dataset.y2kTheme = theme.id;
+  } else {
+    delete root.dataset.y2kTheme;
+  }
 }
 
 function clearThemeTransitionTimeouts() {

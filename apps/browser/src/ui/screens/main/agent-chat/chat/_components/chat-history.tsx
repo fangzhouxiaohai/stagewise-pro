@@ -19,6 +19,7 @@ import { cn } from '@ui/utils';
 import type { AgentMessage } from '@shared/karton-contracts/ui/agent';
 import { useAutoScroll } from '@ui/hooks/use-auto-scroll';
 import { EmptyChatSuggestions } from './empty-chat-suggestions';
+import { Y2kChatTagline } from '@ui/components/y2k-skin';
 import { useMessageEditState } from '@ui/hooks/use-message-edit-state';
 import { useScrollbarWidth } from '@ui/hooks/use-scrollbar-width';
 import { createRafResizeObserver } from '@ui/utils/resize-observer';
@@ -1296,6 +1297,7 @@ export const ChatHistory = ({ flushTop = false }: { flushTop?: boolean }) => {
   const EmptyPlaceholder = useCallback(() => {
     return (
       <div className="mx-auto flex w-full max-w-3xl flex-col items-center justify-center gap-1 px-6 pb-[calc(12px+var(--status-card-height,0px))] text-sm">
+        <Y2kChatTagline />
         <EmptyChatSuggestions
           removedSuggestionIds={removedSuggestionIds}
           onDismiss={handleRemoveSuggestion}

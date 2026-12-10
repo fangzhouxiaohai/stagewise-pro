@@ -44,6 +44,7 @@ vi.mock('@ui/components/theme-badge', () => ({
   ThemeBadge: ({ name }: { name: string }) => <span>{name}</span>,
 }));
 vi.mock('@shared/personalization-themes', () => ({
+  MODERN_PERSONALIZATION_THEME_COUNT: 2,
   PERSONALIZATION_THEMES: [
     { id: 'default', name: 'Default' },
     { id: 'fire', name: 'Fire' },

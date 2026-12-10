@@ -3,7 +3,10 @@ import { Select } from '@stagewise/stage-ui/components/select';
 import { Slider } from '@stagewise/stage-ui/components/slider';
 import { Button } from '@stagewise/stage-ui/components/button';
 import { OverlayScrollbar } from '@stagewise/stage-ui/components/overlay-scrollbar';
-import { PERSONALIZATION_THEMES } from '@shared/personalization-themes';
+import {
+  MODERN_PERSONALIZATION_THEME_COUNT,
+  PERSONALIZATION_THEMES,
+} from '@shared/personalization-themes';
 import { useThemeSelection } from '@ui/hooks/use-theme-selection';
 import {
   useSoundSettings,
@@ -87,7 +90,13 @@ function ThemeSelection({
 }) {
   const { currentThemeId, handleThemeChange } = useThemeSelection();
 
-  const themeIds = PERSONALIZATION_THEMES.map((t) => t.id);
+  // Onboarding stays a small, curated picker; the nine retro Y2K skins live
+  // in Settings → Personalization where there is room for 14 previews.
+  const onboardingThemes = PERSONALIZATION_THEMES.slice(
+    0,
+    MODERN_PERSONALIZATION_THEME_COUNT,
+  );
+  const themeIds = onboardingThemes.map((t) => t.id);
 
   const handleThemeKeyDown = useCallback(
     (e: React.KeyboardEvent, currentIndex: number) => {
@@ -126,7 +135,7 @@ function ThemeSelection({
       role="radiogroup"
       aria-label="Color theme"
     >
-      {PERSONALIZATION_THEMES.map((theme, index) => {
+      {onboardingThemes.map((theme, index) => {
         const active = theme.id === currentThemeId;
         return (
           <button

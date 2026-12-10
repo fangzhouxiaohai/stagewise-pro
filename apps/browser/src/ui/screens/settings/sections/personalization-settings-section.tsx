@@ -2,7 +2,10 @@ import { useRef, useState, useEffect } from 'react';
 import { OverlayScrollbar } from '@stagewise/stage-ui/components/overlay-scrollbar';
 import { Select } from '@stagewise/stage-ui/components/select';
 import { Slider } from '@stagewise/stage-ui/components/slider';
-import { PERSONALIZATION_THEMES } from '@shared/personalization-themes';
+import {
+  MODERN_PERSONALIZATION_THEME_COUNT,
+  PERSONALIZATION_THEMES,
+} from '@shared/personalization-themes';
 import type { AppColorScheme } from '@shared/karton-contracts/ui/shared-types';
 import { useKartonProcedure, useKartonState } from '@ui/hooks/use-karton';
 import { useThemeSelection } from '@ui/hooks/use-theme-selection';
@@ -147,6 +150,33 @@ function AppColorSchemeSetting() {
 function ThemeSetting() {
   const { currentThemeId, handleThemeChange } = useThemeSelection();
 
+  const renderThemes = (themes: typeof PERSONALIZATION_THEMES) =>
+    themes.map((theme) => {
+      const active = theme.id === currentThemeId;
+      return (
+        <button
+          key={theme.id}
+          type="button"
+          className="group rounded-lg"
+          onClick={() => handleThemeChange(theme.id)}
+          aria-checked={active}
+          aria-label={`Use ${theme.name} theme`}
+          role="radio"
+          title={theme.description}
+        >
+          <ThemeBadge themeId={theme.id} name={theme.name} active={active} />
+        </button>
+      );
+    });
+
+  const modernThemes = PERSONALIZATION_THEMES.slice(
+    0,
+    MODERN_PERSONALIZATION_THEME_COUNT,
+  );
+  const y2kThemes = PERSONALIZATION_THEMES.slice(
+    MODERN_PERSONALIZATION_THEME_COUNT,
+  );
+
   return (
     <div className="space-y-4">
       <div>
@@ -157,28 +187,26 @@ function ThemeSetting() {
       </div>
 
       <div className="flex flex-wrap gap-3" role="radiogroup">
-        {PERSONALIZATION_THEMES.map((theme) => {
-          const active = theme.id === currentThemeId;
-          return (
-            <button
-              key={theme.id}
-              type="button"
-              className="group rounded-lg"
-              onClick={() => handleThemeChange(theme.id)}
-              aria-checked={active}
-              aria-label={`Use ${theme.name} theme`}
-              role="radio"
-              title={theme.name}
-            >
-              <ThemeBadge
-                themeId={theme.id}
-                name={theme.name}
-                active={active}
-              />
-            </button>
-          );
-        })}
+        {renderThemes(modernThemes)}
       </div>
+
+      {y2kThemes.length > 0 && (
+        <div className="space-y-2 pt-2">
+          <div>
+            <h4 className="font-medium text-foreground text-sm">
+              Y2K Agent Themes
+            </h4>
+            <p className="text-muted-foreground text-xs">
+              Nine retro QQ / QQ空间 / 非主流 / 农场 / 宠物 skins, each with a
+              light and dark palette, a buddy-list profile card and a 火星文
+              tagline.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3" role="radiogroup">
+            {renderThemes(y2kThemes)}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

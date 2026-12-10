@@ -17,6 +17,7 @@ import { UsageWarningBadge } from '../agent-chat/chat/_components/usage-warning-
 import { WorktreeCleanupBadge } from './worktree-cleanup-badge';
 import { KlexBotAnnouncementCard } from './klex-bot-announcement-card';
 import { SidebarAuthFooter } from '../_components/sidebar-auth-footer';
+import { Y2kProfileCard } from '@ui/components/y2k-skin';
 import { SidebarExperienceSurvey } from '../_components/sidebar-experience-survey';
 import {
   DEFAULT_EXPANDED_SIDEBAR_SIZE,
@@ -97,6 +98,7 @@ export function Sidebar() {
               <KlexBotAnnouncementCard />
             </div>
 
+            <Y2kProfileCard />
             <SidebarAuthFooter />
           </div>
         )}

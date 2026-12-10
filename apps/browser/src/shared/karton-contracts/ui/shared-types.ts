@@ -794,6 +794,15 @@ export const personalizationThemeIds = [
   'forest',
   'bubblegum',
   'titanium',
+  'qq2006-classic',
+  'qq2007-hualun',
+  'qq2008-sky',
+  'qq-qzone-zangai',
+  'fzl-candy',
+  'qq2007-zangai-goth',
+  'qq2008-zangai-pink',
+  'qqfarm',
+  'qqpet',
 ] as const;
 export const personalizationThemeIdSchema = z.enum(personalizationThemeIds);
 export type PersonalizationThemeId = z.infer<

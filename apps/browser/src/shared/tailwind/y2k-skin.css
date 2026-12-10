@@ -1,0 +1,333 @@
+/**
+ * Y2K Agent Themes — decorative chrome for the nine retro skins.
+ *
+ * The semantic color palettes are generated in `y2k-theme-tokens.css`; this
+ * file only adds the nostalgic furniture that makes the skins feel like a
+ * 2008 QQ client: the buddy-list profile card, the 火星文 tagline, textured
+ * paper panels and mini window previews for the theme picker.
+ *
+ * Everything here is scoped to `[data-y2k-theme]`, so the default themes are
+ * untouched.
+ */
+
+:root[data-y2k-theme] {
+  --y2k-font-display: "SimSun", "宋体", "MS Sans Serif", "Tahoma", sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+   Content panel: crisp 2008 corners and optional paper texture.
+   --------------------------------------------------------------------------- */
+:root[data-y2k-theme] #content-panel {
+  border-radius: var(--y2k-radius);
+  background-image: var(--y2k-texture);
+  background-repeat: repeat;
+}
+
+/* ---------------------------------------------------------------------------
+   Buddy-list profile card (sidebar footer).
+   --------------------------------------------------------------------------- */
+.y2k-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 8px;
+  border: 1px solid var(--y2k-border);
+  border-radius: var(--y2k-radius);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--y2k-paper) 86%, transparent),
+    var(--y2k-side-bg)
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #ffffff 55%, transparent),
+    0 1px 3px rgb(0 0 0 / 18%);
+  color: var(--y2k-text);
+  font-family: var(--y2k-font-display);
+}
+
+:root.dark .y2k-profile-card {
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, #ffffff 10%, transparent),
+    0 1px 3px rgb(0 0 0 / 55%);
+}
+
+.y2k-avatar {
+  display: flex;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1px solid var(--y2k-border);
+  border-radius: calc(var(--y2k-radius) - 1px);
+  background: #ffffff;
+}
+
+.y2k-avatar svg {
+  display: block;
+  width: 36px;
+  height: 36px;
+  image-rendering: pixelated;
+}
+
+.y2k-profile-meta {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.25;
+}
+
+.y2k-nick {
+  overflow: hidden;
+  color: var(--y2k-text);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 0 color-mix(in oklab, var(--y2k-paper) 70%, transparent);
+  white-space: nowrap;
+}
+
+.y2k-status-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 1px;
+  font-size: 10px;
+}
+
+.y2k-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.y2k-status-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 9999px;
+  background: #37b24d;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--y2k-paper) 70%, transparent);
+  animation: y2k-status-breathe 2.4s ease-in-out infinite;
+}
+
+.y2k-status[data-busy="true"] .y2k-status-dot {
+  background: #e03131;
+  animation-duration: 0.9s;
+}
+
+.y2k-status-label {
+  color: var(--y2k-muted);
+}
+
+.y2k-status[data-busy="true"] .y2k-status-label {
+  color: #e03131;
+  font-weight: 700;
+}
+
+.y2k-level {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #f0a020;
+}
+
+.y2k-level-icons {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 45%));
+}
+
+.y2k-level-count {
+  color: var(--y2k-muted);
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}
+
+@keyframes y2k-status-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Empty-chat tagline: the 火星文 slogan framed like a tiny QQ window.
+   --------------------------------------------------------------------------- */
+.y2k-tagline-window {
+  overflow: hidden;
+  border: 1px solid var(--y2k-border);
+  border-radius: var(--y2k-radius);
+  background: var(--y2k-paper);
+  box-shadow:
+    0 1px 0 color-mix(in oklab, #ffffff 40%, transparent),
+    0 6px 18px rgb(0 0 0 / 12%);
+  font-family: var(--y2k-font-display);
+}
+
+:root.dark .y2k-tagline-window {
+  box-shadow: 0 6px 18px rgb(0 0 0 / 55%);
+}
+
+.y2k-tagline-titlebar {
+  display: flex;
+  height: 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  background: var(--y2k-titlebar);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+  color: var(--y2k-title-fg);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 35%);
+}
+
+.y2k-tagline-titlebar-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.y2k-tagline-titlebar-dots span {
+  width: 8px;
+  height: 8px;
+  border: 1px solid color-mix(in oklab, var(--y2k-title-fg) 45%, transparent);
+  border-radius: 1px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, #ffffff 55%, transparent),
+    transparent
+  );
+  opacity: 0.75;
+}
+
+.y2k-tagline-body {
+  padding: 10px 16px 12px;
+  color: color-mix(in oklab, var(--y2k-accent) 78%, var(--y2k-text));
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-shadow: 0 1px 0
+    color-mix(in oklab, var(--y2k-paper) 75%, transparent);
+}
+
+.y2k-tagline-caret {
+  margin-left: 2px;
+  animation: y2k-caret-blink 1.1s steps(1) infinite;
+  color: var(--y2k-accent);
+}
+
+@keyframes y2k-caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Theme-picker preview: a tiny QQ window per skin.
+   --------------------------------------------------------------------------- */
+.y2k-badge-preview {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.y2k-badge-preview::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 8px;
+  content: "";
+  pointer-events: none;
+}
+
+.y2k-badge-titlebar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 17px;
+  background: var(--y2k-badge-titlebar);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%);
+}
+
+.y2k-badge-sidebar {
+  position: absolute;
+  top: 17px;
+  bottom: 0;
+  left: 0;
+  width: 34px;
+  border-right: 1px solid var(--y2k-badge-border);
+  background: var(--y2k-badge-side);
+}
+
+.y2k-badge-paper {
+  position: absolute;
+  top: 17px;
+  right: 0;
+  bottom: 0;
+  left: 34px;
+  background: var(--y2k-badge-paper);
+}
+
+.y2k-badge-bubble {
+  position: absolute;
+  top: 25px;
+  left: 42px;
+  width: 34px;
+  height: 12px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--y2k-badge-accent) 24%, transparent);
+}
+
+.y2k-badge-bubble-alt {
+  position: absolute;
+  top: 43px;
+  right: 10px;
+  width: 26px;
+  height: 9px;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--y2k-badge-text) 12%, transparent);
+}
+
+.y2k-badge-name {
+  position: absolute;
+  right: 7px;
+  bottom: 5px;
+  z-index: 2;
+  display: block;
+  max-width: 86px;
+  overflow: hidden;
+  color: var(--y2k-badge-text);
+  font-family: var(--y2k-font-display, inherit);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: right;
+  text-shadow: 0 1px 0
+    color-mix(in oklab, var(--y2k-badge-paper) 80%, transparent);
+  white-space: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .y2k-status-dot,
+  .y2k-tagline-caret {
+    animation: none;
+  }
+}

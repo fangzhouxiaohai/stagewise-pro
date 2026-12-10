@@ -1,0 +1,564 @@
+/**
+ * Y2K Agent Themes — retro QQ skin tokens (9 themes, light + dark).
+ * Generated from the Y2K palette data; do not hand-edit individual colors.
+ * Values are the original 2006-2010 QQ / QZone / Farm / Pet palettes mapped
+ * onto stagewise semantic tokens.
+ */
+
+/* QQ2006 经典 — light */
+:root[data-y2k-theme="qq2006-classic"] {
+  --color-app-background: #f4faff;
+  --color-background: #ffffff;
+  --color-surface-1: #ffffff;
+  --color-surface-2: color-mix(in oklab, #f4faff 92%, #ffffff);
+  --color-surface-3: color-mix(in oklab, #f4faff 78%, #ffffff);
+  --color-foreground: #000000;
+  --color-muted-foreground: #5a6f87;
+  --color-subtle-foreground: color-mix(in oklab, #5a6f87 58%, #ffffff);
+  --color-sidebar-foreground: #5a6f87;
+  --color-border: #356faf;
+  --color-border-subtle: color-mix(in oklab, #356faf 38%, #ffffff);
+  --color-primary-solid: #1f6fd2;
+  --color-primary-foreground: #1f6fd2;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #1f6fd2 13%, #ffffff);
+  --y2k-titlebar: linear-gradient(180deg,#73a7db 0,#5ea7e7 2px,#2182da 3px,#1679d4 9px,#308ce0 45%,#4ba2ee 75%,#5eb0f5 100%);
+  --y2k-title-fg: #fff;
+  --y2k-frame: #4f9ae8;
+  --y2k-side-bg: #f4faff;
+  --y2k-paper: #ffffff;
+  --y2k-border: #356faf;
+  --y2k-text: #000000;
+  --y2k-muted: #5a6f87;
+  --y2k-accent: #1f6fd2;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #2182da;
+}
+
+/* QQ2006 经典 — dark */
+:root.dark[data-y2k-theme="qq2006-classic"] {
+  --color-app-background: #0c1830;
+  --color-background: #0e1626;
+  --color-surface-1: #0e1626;
+  --color-surface-2: color-mix(in oklab, #0c1830 92%, #0e1626);
+  --color-surface-3: color-mix(in oklab, #0c1830 78%, #0e1626);
+  --color-foreground: #dbe6f5;
+  --color-muted-foreground: #9fb3cf;
+  --color-subtle-foreground: color-mix(in oklab, #9fb3cf 58%, #0e1626);
+  --color-sidebar-foreground: #9fb3cf;
+  --color-border: #2a4570;
+  --color-border-subtle: color-mix(in oklab, #2a4570 38%, #0e1626);
+  --color-primary-solid: #5db7ff;
+  --color-primary-foreground: #8cc8ff;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #5db7ff 13%, #0e1626);
+  --y2k-titlebar: linear-gradient(180deg,#0b2347,#123a6b);
+  --y2k-title-fg: #e8f0fb;
+  --y2k-frame: #0f1f38;
+  --y2k-side-bg: #0c1830;
+  --y2k-paper: #0e1626;
+  --y2k-border: #2a4570;
+  --y2k-text: #dbe6f5;
+  --y2k-muted: #9fb3cf;
+  --y2k-accent: #5db7ff;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #2182da;
+}
+
+/* QQ2007 华伦 — light */
+:root[data-y2k-theme="qq2007-hualun"] {
+  --color-app-background: #d9ecfa;
+  --color-background: #fcfeff;
+  --color-surface-1: #fcfeff;
+  --color-surface-2: color-mix(in oklab, #d9ecfa 92%, #fcfeff);
+  --color-surface-3: color-mix(in oklab, #d9ecfa 78%, #fcfeff);
+  --color-foreground: #1a2a3a;
+  --color-muted-foreground: #6b7f93;
+  --color-subtle-foreground: color-mix(in oklab, #6b7f93 58%, #fcfeff);
+  --color-sidebar-foreground: #6b7f93;
+  --color-border: #8db8e2;
+  --color-border-subtle: color-mix(in oklab, #8db8e2 38%, #fcfeff);
+  --color-primary-solid: #2a78d0;
+  --color-primary-foreground: #2a6fc0;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #2a78d0 13%, #fcfeff);
+  --y2k-titlebar: linear-gradient(180deg,#8cc2f2 0,#6db3ee 2px,#4a98e2 3px,#4291de 40%,#4f9ce6 75%,#5fa8ee 100%);
+  --y2k-title-fg: #fff;
+  --y2k-frame: #cfe4f7;
+  --y2k-side-bg: #d9ecfa;
+  --y2k-paper: #fcfeff;
+  --y2k-border: #8db8e2;
+  --y2k-text: #1a2a3a;
+  --y2k-muted: #6b7f93;
+  --y2k-accent: #2a78d0;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #38c6ee;
+}
+
+/* QQ2007 华伦 — dark */
+:root.dark[data-y2k-theme="qq2007-hualun"] {
+  --color-app-background: #0b1d28;
+  --color-background: #0a1820;
+  --color-surface-1: #0a1820;
+  --color-surface-2: color-mix(in oklab, #0b1d28 92%, #0a1820);
+  --color-surface-3: color-mix(in oklab, #0b1d28 78%, #0a1820);
+  --color-foreground: #dcedf5;
+  --color-muted-foreground: #92b4c4;
+  --color-subtle-foreground: color-mix(in oklab, #92b4c4 58%, #0a1820);
+  --color-sidebar-foreground: #92b4c4;
+  --color-border: #24516a;
+  --color-border-subtle: color-mix(in oklab, #24516a 38%, #0a1820);
+  --color-primary-solid: #38c6ee;
+  --color-primary-foreground: #7fd8f5;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #38c6ee 13%, #0a1820);
+  --y2k-titlebar: linear-gradient(180deg,#2a7494 0,#1e6180 2px,#13506c 3px,#124a65 40%,#17566f 75%,#1b6079 100%);
+  --y2k-title-fg: #eaf8ff;
+  --y2k-frame: #0d2230;
+  --y2k-side-bg: #0b1d28;
+  --y2k-paper: #0a1820;
+  --y2k-border: #24516a;
+  --y2k-text: #dcedf5;
+  --y2k-muted: #92b4c4;
+  --y2k-accent: #38c6ee;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #38c6ee;
+}
+
+/* QQ2008 天空蓝 — light */
+:root[data-y2k-theme="qq2008-sky"] {
+  --color-app-background: #fefefe;
+  --color-background: #fefefe;
+  --color-surface-1: #fefefe;
+  --color-surface-2: color-mix(in oklab, #fefefe 92%, #fefefe);
+  --color-surface-3: color-mix(in oklab, #fefefe 78%, #fefefe);
+  --color-foreground: #180e05;
+  --color-muted-foreground: #4a5a66;
+  --color-subtle-foreground: color-mix(in oklab, #4a5a66 58%, #fefefe);
+  --color-sidebar-foreground: #4a5a66;
+  --color-border: #6dc2fb;
+  --color-border-subtle: color-mix(in oklab, #6dc2fb 38%, #fefefe);
+  --color-primary-solid: #833e3e;
+  --color-primary-foreground: #1f6fb5;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #833e3e 13%, #fefefe);
+  --y2k-titlebar: var(--q-cloud),linear-gradient(180deg,#89c5ea,#99dcf9);
+  --y2k-title-fg: #0b2f4c;
+  --y2k-frame: #89c5ea;
+  --y2k-side-bg: #fefefe;
+  --y2k-paper: #fefefe;
+  --y2k-border: #6dc2fb;
+  --y2k-text: #180e05;
+  --y2k-muted: #4a5a66;
+  --y2k-accent: #833e3e;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #6dc2fb;
+}
+
+/* QQ2008 天空蓝 — dark */
+:root.dark[data-y2k-theme="qq2008-sky"] {
+  --color-app-background: #101c27;
+  --color-background: #0f1a24;
+  --color-surface-1: #0f1a24;
+  --color-surface-2: color-mix(in oklab, #101c27 92%, #0f1a24);
+  --color-surface-3: color-mix(in oklab, #101c27 78%, #0f1a24);
+  --color-foreground: #e8eff5;
+  --color-muted-foreground: #a9bccb;
+  --color-subtle-foreground: color-mix(in oklab, #a9bccb 58%, #0f1a24);
+  --color-sidebar-foreground: #a9bccb;
+  --color-border: #2f5b7c;
+  --color-border-subtle: color-mix(in oklab, #2f5b7c 38%, #0f1a24);
+  --color-primary-solid: #ffb0a8;
+  --color-primary-foreground: #8cccff;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #ffb0a8 13%, #0f1a24);
+  --y2k-titlebar: var(--q-cloud),linear-gradient(180deg,#27506f,#1f4260);
+  --y2k-title-fg: #eaf4fb;
+  --y2k-frame: #27506f;
+  --y2k-side-bg: #101c27;
+  --y2k-paper: #0f1a24;
+  --y2k-border: #2f5b7c;
+  --y2k-text: #e8eff5;
+  --y2k-muted: #a9bccb;
+  --y2k-accent: #ffb0a8;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #6dc2fb;
+}
+
+/* QQ空间 葬爱 — light */
+:root[data-y2k-theme="qq-qzone-zangai"] {
+  --color-app-background: #f7e3f5;
+  --color-background: #fefafe;
+  --color-surface-1: #fefafe;
+  --color-surface-2: color-mix(in oklab, #f7e3f5 92%, #fefafe);
+  --color-surface-3: color-mix(in oklab, #f7e3f5 78%, #fefafe);
+  --color-foreground: #2b1635;
+  --color-muted-foreground: #7a5a88;
+  --color-subtle-foreground: color-mix(in oklab, #7a5a88 58%, #fefafe);
+  --color-sidebar-foreground: #7a5a88;
+  --color-border: #dfaddc;
+  --color-border-subtle: color-mix(in oklab, #dfaddc 38%, #fefafe);
+  --color-primary-solid: #b83280;
+  --color-primary-foreground: #b83280;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #b83280 13%, #fefafe);
+  --y2k-titlebar: linear-gradient(180deg,#e08cc0 0%,#c2609d 49%,#b25090 51%,#cb6da8 100%);
+  --y2k-title-fg: #fff;
+  --y2k-frame: #f7e3f5;
+  --y2k-side-bg: #f7e3f5;
+  --y2k-paper: #fefafe;
+  --y2k-border: #dfaddc;
+  --y2k-text: #2b1635;
+  --y2k-muted: #7a5a88;
+  --y2k-accent: #b83280;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #d978b2;
+}
+
+/* QQ空间 葬爱 — dark */
+:root.dark[data-y2k-theme="qq-qzone-zangai"] {
+  --color-app-background: #17111d;
+  --color-background: #120e17;
+  --color-surface-1: #120e17;
+  --color-surface-2: color-mix(in oklab, #17111d 92%, #120e17);
+  --color-surface-3: color-mix(in oklab, #17111d 78%, #120e17);
+  --color-foreground: #e6dcec;
+  --color-muted-foreground: #9a86a8;
+  --color-subtle-foreground: color-mix(in oklab, #9a86a8 58%, #120e17);
+  --color-sidebar-foreground: #9a86a8;
+  --color-border: #5a3468;
+  --color-border-subtle: color-mix(in oklab, #5a3468 38%, #120e17);
+  --color-primary-solid: #d978b2;
+  --color-primary-foreground: #d99ad0;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #d978b2 13%, #120e17);
+  --y2k-titlebar: linear-gradient(180deg,#4f2358 0%,#33173c 49%,#281030 51%,#3b1a46 100%);
+  --y2k-title-fg: #ffd9f2;
+  --y2k-frame: #1f1528;
+  --y2k-side-bg: #17111d;
+  --y2k-paper: #120e17;
+  --y2k-border: #5a3468;
+  --y2k-text: #e6dcec;
+  --y2k-muted: #9a86a8;
+  --y2k-accent: #d978b2;
+  --y2k-radius: 3px;
+  --y2k-texture: radial-gradient(1.5px 1.5px at 12% 18%,rgba(255,200,240,.28),transparent),radial-gradient(1.3px 1.3px at 47% 63%,rgba(200,220,255,.22),transparent),radial-gradient(2px 2px at 78% 31%,rgba(255,180,230,.26),transparent),radial-gradient(1.4px 1.4px at 91% 84%,rgba(255,230,250,.22),transparent);
+  --y2k-swatch: #d978b2;
+}
+
+/* 非主流 糖果 — light */
+:root[data-y2k-theme="fzl-candy"] {
+  --color-app-background: #ffe3f1;
+  --color-background: #fff5fa;
+  --color-surface-1: #fff5fa;
+  --color-surface-2: color-mix(in oklab, #ffe3f1 92%, #fff5fa);
+  --color-surface-3: color-mix(in oklab, #ffe3f1 78%, #fff5fa);
+  --color-foreground: #4a1530;
+  --color-muted-foreground: #a55a82;
+  --color-subtle-foreground: color-mix(in oklab, #a55a82 58%, #fff5fa);
+  --color-sidebar-foreground: #a55a82;
+  --color-border: #ff9fcc;
+  --color-border-subtle: color-mix(in oklab, #ff9fcc 38%, #fff5fa);
+  --color-primary-solid: #ff3d9a;
+  --color-primary-foreground: #e0408f;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #ff3d9a 13%, #fff5fa);
+  --y2k-titlebar: linear-gradient(180deg,#ff9fcc 0%,#ff6fb3 49%,#f55aa5 51%,#ff85c0 100%);
+  --y2k-title-fg: #ffffff;
+  --y2k-frame: #ffb6d9;
+  --y2k-side-bg: #ffe3f1;
+  --y2k-paper: #fff5fa;
+  --y2k-border: #ff9fcc;
+  --y2k-text: #4a1530;
+  --y2k-muted: #a55a82;
+  --y2k-accent: #ff3d9a;
+  --y2k-radius: 4px;
+  --y2k-texture: radial-gradient(circle,rgba(255,130,190,.22) 2px,transparent 2.6px);
+  --y2k-swatch: #ff6fb3;
+}
+
+/* 非主流 糖果 — dark */
+:root.dark[data-y2k-theme="fzl-candy"] {
+  --color-app-background: #141416;
+  --color-background: #0f0f10;
+  --color-surface-1: #0f0f10;
+  --color-surface-2: color-mix(in oklab, #141416 92%, #0f0f10);
+  --color-surface-3: color-mix(in oklab, #141416 78%, #0f0f10);
+  --color-foreground: #d0d0d2;
+  --color-muted-foreground: #8a8a90;
+  --color-subtle-foreground: color-mix(in oklab, #8a8a90 58%, #0f0f10);
+  --color-sidebar-foreground: #8a8a90;
+  --color-border: #3a3a3e;
+  --color-border-subtle: color-mix(in oklab, #3a3a3e 38%, #0f0f10);
+  --color-primary-solid: #c21f3a;
+  --color-primary-foreground: #e0455e;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #c21f3a 13%, #0f0f10);
+  --y2k-titlebar: linear-gradient(180deg,#3a3a3e 0%,#1f1f22 49%,#141416 51%,#232326 100%);
+  --y2k-title-fg: #e8e8ea;
+  --y2k-frame: #1a1a1c;
+  --y2k-side-bg: #141416;
+  --y2k-paper: #0f0f10;
+  --y2k-border: #3a3a3e;
+  --y2k-text: #d0d0d2;
+  --y2k-muted: #8a8a90;
+  --y2k-accent: #c21f3a;
+  --y2k-radius: 4px;
+  --y2k-texture: none;
+  --y2k-swatch: #ff6fb3;
+}
+
+/* 葬爱红 — light */
+:root[data-y2k-theme="qq2007-zangai-goth"] {
+  --color-app-background: #f6e6e8;
+  --color-background: #fffafa;
+  --color-surface-1: #fffafa;
+  --color-surface-2: color-mix(in oklab, #f6e6e8 92%, #fffafa);
+  --color-surface-3: color-mix(in oklab, #f6e6e8 78%, #fffafa);
+  --color-foreground: #2a1216;
+  --color-muted-foreground: #7a4a53;
+  --color-subtle-foreground: color-mix(in oklab, #7a4a53 58%, #fffafa);
+  --color-sidebar-foreground: #7a4a53;
+  --color-border: #c98b95;
+  --color-border-subtle: color-mix(in oklab, #c98b95 38%, #fffafa);
+  --color-primary-solid: #b3253c;
+  --color-primary-foreground: #b3253c;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #b3253c 13%, #fffafa);
+  --y2k-titlebar: linear-gradient(180deg,#d9566c 0%,#b3253c 48%,#8f1328 52%,#b52b41 92%,#c9475b 100%);
+  --y2k-title-fg: #ffffff;
+  --y2k-frame: #f0dde0;
+  --y2k-side-bg: #f6e6e8;
+  --y2k-paper: #fffafa;
+  --y2k-border: #c98b95;
+  --y2k-text: #2a1216;
+  --y2k-muted: #7a4a53;
+  --y2k-accent: #b3253c;
+  --y2k-radius: 0px;
+  --y2k-texture: repeating-linear-gradient(0deg,rgba(120,20,40,.03) 0 1px,transparent 1px 3px);
+  --y2k-swatch: #d92647;
+}
+
+/* 葬爱红 — dark */
+:root.dark[data-y2k-theme="qq2007-zangai-goth"] {
+  --color-app-background: #141012;
+  --color-background: #100c0d;
+  --color-surface-1: #100c0d;
+  --color-surface-2: color-mix(in oklab, #141012 92%, #100c0d);
+  --color-surface-3: color-mix(in oklab, #141012 78%, #100c0d);
+  --color-foreground: #f0e4e6;
+  --color-muted-foreground: #b59ba1;
+  --color-subtle-foreground: color-mix(in oklab, #b59ba1 58%, #100c0d);
+  --color-sidebar-foreground: #b59ba1;
+  --color-border: #5c252f;
+  --color-border-subtle: color-mix(in oklab, #5c252f 38%, #100c0d);
+  --color-primary-solid: #d9384f;
+  --color-primary-foreground: #ff758f;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #d9384f 13%, #100c0d);
+  --y2k-titlebar: linear-gradient(180deg,#631a25 0%,#3d0d15 48%,#220509 52%,#3c0c14 92%,#591620 100%);
+  --y2k-title-fg: #ffe3e8;
+  --y2k-frame: #161214;
+  --y2k-side-bg: #141012;
+  --y2k-paper: #100c0d;
+  --y2k-border: #5c252f;
+  --y2k-text: #f0e4e6;
+  --y2k-muted: #b59ba1;
+  --y2k-accent: #d9384f;
+  --y2k-radius: 0px;
+  --y2k-texture: repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 3px);
+  --y2k-swatch: #d92647;
+}
+
+/* 葬爱粉 — light */
+:root[data-y2k-theme="qq2008-zangai-pink"] {
+  --color-app-background: #f9e8f3;
+  --color-background: #fffafd;
+  --color-surface-1: #fffafd;
+  --color-surface-2: color-mix(in oklab, #f9e8f3 92%, #fffafd);
+  --color-surface-3: color-mix(in oklab, #f9e8f3 78%, #fffafd);
+  --color-foreground: #2b1233;
+  --color-muted-foreground: #7d4a8a;
+  --color-subtle-foreground: color-mix(in oklab, #7d4a8a 58%, #fffafd);
+  --color-sidebar-foreground: #7d4a8a;
+  --color-border: #d58bbb;
+  --color-border-subtle: color-mix(in oklab, #d58bbb 38%, #fffafd);
+  --color-primary-solid: #c4147a;
+  --color-primary-foreground: #b0307f;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #c4147a 13%, #fffafd);
+  --y2k-titlebar: linear-gradient(180deg,#e0559f 0%,#b02a7a 48%,#8e1a62 52%,#b0307f 94%,#cc4a98 100%);
+  --y2k-title-fg: #ffffff;
+  --y2k-frame: #f6e0ef;
+  --y2k-side-bg: #f9e8f3;
+  --y2k-paper: #fffafd;
+  --y2k-border: #d58bbb;
+  --y2k-text: #2b1233;
+  --y2k-muted: #7d4a8a;
+  --y2k-accent: #c4147a;
+  --y2k-radius: 2px;
+  --y2k-texture: repeating-linear-gradient(45deg,rgba(196,20,122,.035) 0 2px,transparent 2px 6px);
+  --y2k-swatch: #ff2e93;
+}
+
+/* 葬爱粉 — dark */
+:root.dark[data-y2k-theme="qq2008-zangai-pink"] {
+  --color-app-background: #180f1f;
+  --color-background: #100b14;
+  --color-surface-1: #100b14;
+  --color-surface-2: color-mix(in oklab, #180f1f 92%, #100b14);
+  --color-surface-3: color-mix(in oklab, #180f1f 78%, #100b14);
+  --color-foreground: #efe2f5;
+  --color-muted-foreground: #b393bd;
+  --color-subtle-foreground: color-mix(in oklab, #b393bd 58%, #100b14);
+  --color-sidebar-foreground: #b393bd;
+  --color-border: #6b2654;
+  --color-border-subtle: color-mix(in oklab, #6b2654 38%, #100b14);
+  --color-primary-solid: #ff2e93;
+  --color-primary-foreground: #ff99d6;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #ff2e93 13%, #100b14);
+  --y2k-titlebar: linear-gradient(180deg,#59254c 0%,#34102b 48%,#1e0719 52%,#421537 94%,#7c2965 100%);
+  --y2k-title-fg: #ffd6ef;
+  --y2k-frame: #130c18;
+  --y2k-side-bg: #180f1f;
+  --y2k-paper: #100b14;
+  --y2k-border: #6b2654;
+  --y2k-text: #efe2f5;
+  --y2k-muted: #b393bd;
+  --y2k-accent: #ff2e93;
+  --y2k-radius: 2px;
+  --y2k-texture: repeating-linear-gradient(45deg,rgba(255,46,147,.04) 0 2px,transparent 2px 6px);
+  --y2k-swatch: #ff2e93;
+}
+
+/* QQ农场 — light */
+:root[data-y2k-theme="qqfarm"] {
+  --color-app-background: #fff8e1;
+  --color-background: #fff8e1;
+  --color-surface-1: #fff8e1;
+  --color-surface-2: color-mix(in oklab, #fff8e1 92%, #fff8e1);
+  --color-surface-3: color-mix(in oklab, #fff8e1 78%, #fff8e1);
+  --color-foreground: #2b1d0e;
+  --color-muted-foreground: #5e4a33;
+  --color-subtle-foreground: color-mix(in oklab, #5e4a33 58%, #fff8e1);
+  --color-sidebar-foreground: #5e4a33;
+  --color-border: #6b4423;
+  --color-border-subtle: color-mix(in oklab, #6b4423 38%, #fff8e1);
+  --color-primary-solid: #8a3b12;
+  --color-primary-foreground: #7a4b12;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #8a3b12 13%, #fff8e1);
+  --y2k-titlebar: linear-gradient(180deg,#946030,#7f5226);
+  --y2k-title-fg: #fff6d8;
+  --y2k-frame: #946030;
+  --y2k-side-bg: #fff8e1;
+  --y2k-paper: #fff8e1;
+  --y2k-border: #6b4423;
+  --y2k-text: #2b1d0e;
+  --y2k-muted: #5e4a33;
+  --y2k-accent: #8a3b12;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #946030;
+}
+
+/* QQ农场 — dark */
+:root.dark[data-y2k-theme="qqfarm"] {
+  --color-app-background: #1e1810;
+  --color-background: #1e1810;
+  --color-surface-1: #1e1810;
+  --color-surface-2: color-mix(in oklab, #1e1810 92%, #1e1810);
+  --color-surface-3: color-mix(in oklab, #1e1810 78%, #1e1810);
+  --color-foreground: #f3e9d2;
+  --color-muted-foreground: #cdbb94;
+  --color-subtle-foreground: color-mix(in oklab, #cdbb94 58%, #1e1810);
+  --color-sidebar-foreground: #cdbb94;
+  --color-border: #8a6238;
+  --color-border-subtle: color-mix(in oklab, #8a6238 38%, #1e1810);
+  --color-primary-solid: #ffb58a;
+  --color-primary-foreground: #e8c27a;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #ffb58a 13%, #1e1810);
+  --y2k-titlebar: linear-gradient(180deg,#4a301a,#3a2514);
+  --y2k-title-fg: #ffefc8;
+  --y2k-frame: #4a301a;
+  --y2k-side-bg: #1e1810;
+  --y2k-paper: #1e1810;
+  --y2k-border: #8a6238;
+  --y2k-text: #f3e9d2;
+  --y2k-muted: #cdbb94;
+  --y2k-accent: #ffb58a;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #946030;
+}
+
+/* QQ宠物 — light */
+:root[data-y2k-theme="qqpet"] {
+  --color-app-background: #fbfbd6;
+  --color-background: #ffffe9;
+  --color-surface-1: #ffffe9;
+  --color-surface-2: color-mix(in oklab, #fbfbd6 92%, #ffffe9);
+  --color-surface-3: color-mix(in oklab, #fbfbd6 78%, #ffffe9);
+  --color-foreground: #1a2a0a;
+  --color-muted-foreground: #4a5a2a;
+  --color-subtle-foreground: color-mix(in oklab, #4a5a2a 58%, #ffffe9);
+  --color-sidebar-foreground: #4a5a2a;
+  --color-border: #527925;
+  --color-border-subtle: color-mix(in oklab, #527925 38%, #ffffe9);
+  --color-primary-solid: #9a2a1e;
+  --color-primary-foreground: #3f6a1e;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #9a2a1e 13%, #ffffe9);
+  --y2k-titlebar: linear-gradient(180deg,#4d7424,#3f6a1e);
+  --y2k-title-fg: #fdffe0;
+  --y2k-frame: #4d7424;
+  --y2k-side-bg: #fbfbd6;
+  --y2k-paper: #ffffe9;
+  --y2k-border: #527925;
+  --y2k-text: #1a2a0a;
+  --y2k-muted: #4a5a2a;
+  --y2k-accent: #9a2a1e;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #6ab02a;
+}
+
+/* QQ宠物 — dark */
+:root.dark[data-y2k-theme="qqpet"] {
+  --color-app-background: #111a0b;
+  --color-background: #0f1809;
+  --color-surface-1: #0f1809;
+  --color-surface-2: color-mix(in oklab, #111a0b 92%, #0f1809);
+  --color-surface-3: color-mix(in oklab, #111a0b 78%, #0f1809);
+  --color-foreground: #eef4dc;
+  --color-muted-foreground: #b8c896;
+  --color-subtle-foreground: color-mix(in oklab, #b8c896 58%, #0f1809);
+  --color-sidebar-foreground: #b8c896;
+  --color-border: #527925;
+  --color-border-subtle: color-mix(in oklab, #527925 38%, #0f1809);
+  --color-primary-solid: #ff9c8e;
+  --color-primary-foreground: #a9d86a;
+  --color-solid-foreground: #ffffff;
+  --color-surface-tinted: color-mix(in oklab, #ff9c8e 13%, #0f1809);
+  --y2k-titlebar: linear-gradient(180deg,#2f4a18,#243a12);
+  --y2k-title-fg: #effad0;
+  --y2k-frame: #2f4a18;
+  --y2k-side-bg: #111a0b;
+  --y2k-paper: #0f1809;
+  --y2k-border: #527925;
+  --y2k-text: #eef4dc;
+  --y2k-muted: #b8c896;
+  --y2k-accent: #ff9c8e;
+  --y2k-radius: 3px;
+  --y2k-texture: none;
+  --y2k-swatch: #6ab02a;
+}
