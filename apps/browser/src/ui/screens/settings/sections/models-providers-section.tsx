@@ -146,7 +146,9 @@ const THINKING_MODE_OPTIONS: ReadonlyArray<{ value: string; label: string }> = [
   { value: 'max', label: 'Max' },
 ];
 
-const THINKING_MODE_VALUES = THINKING_MODE_OPTIONS.map((option) => option.value);
+const THINKING_MODE_VALUES = THINKING_MODE_OPTIONS.map(
+  (option) => option.value,
+);
 
 /**
  * Modes checked for a model that has never been configured: the six modes

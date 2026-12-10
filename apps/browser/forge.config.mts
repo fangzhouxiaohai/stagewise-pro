@@ -183,13 +183,16 @@ const VC_HARD_REQUIRED = ['vcruntime140.dll', 'msvcp140.dll'];
  */
 const extractZipArchive = async (zipPath: string, destDir: string) => {
   const yauzl = await import('yauzl');
-  const openZip = yauzl.default?.open ?? (yauzl as unknown as typeof yauzl).open;
+  const openZip =
+    yauzl.default?.open ?? (yauzl as unknown as typeof yauzl).open;
 
-  const zipFile = await new Promise<import('yauzl').ZipFile>((resolve, reject) => {
-    openZip(zipPath, { lazyEntries: true }, (err, instance) =>
-      err ? reject(err) : resolve(instance),
-    );
-  });
+  const zipFile = await new Promise<import('yauzl').ZipFile>(
+    (resolve, reject) => {
+      openZip(zipPath, { lazyEntries: true }, (err, instance) =>
+        err ? reject(err) : resolve(instance),
+      );
+    },
+  );
 
   await new Promise<void>((resolve, reject) => {
     zipFile.on('error', reject);
